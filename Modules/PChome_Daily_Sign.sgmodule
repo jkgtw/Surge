@@ -1,11 +1,10 @@
 #!name=🧧 PChome 每日簽到
-#!desc=每日自動 PChome App 簽到；預設 08:01~08:05 之間每日隨機一次。請先手動開啟 app 簽到頁或手動簽到時自動擷取 Cookie。v20260903.01
+#!desc=每日自動簽到；08:01~08:05 隨機執行，暫時性活動查詢錯誤最多補試一次。請先開啟 App 簽到頁或手動簽到擷取 Cookie。v20261207.01
 #!system=ios
 #!arguments=Cron:1-5 8 * * *
-
 [Script]
-PChome Cookie = type=http-request,pattern=^https:\/\/ecapi\.pchome\.com\.tw\/fsapi\/marketing\/signingift\/v1\/signin,script-path=https://raw.githubusercontent.com/jkgtw/Surge/refs/heads/master/JS/pchome_cookie.js,requires-body=false,timeout=5,debug=false
-PChome Signin = type=cron,cronexp={{{Cron}}},script-path=https://raw.githubusercontent.com/jkgtw/Surge/refs/heads/master/JS/pchome_signin.js,timeout=20,debug=false
-
+PChome Cookie = type=http-request,pattern=^https:\/\/ecapi\.pchome\.com\.tw\/fsapi\/marketing\/signingift\/v1\/(activity|signin)(\?|$),script-path=https://raw.githubusercontent.com/jkgtw/Surge/refs/heads/master/JS/pchome_cookie.js,requires-body=false,timeout=5,debug=false
+PChome Signin = type=cron,cronexp="{{{Cron}}}",script-path=https://raw.githubusercontent.com/jkgtw/Surge/refs/heads/master/JS/pchome_signin.js,timeout=30,wake-system=true,debug=false
+PChome Signin Manual = type=generic,script-path=https://raw.githubusercontent.com/jkgtw/Surge/refs/heads/master/JS/pchome_signin.js,timeout=30,debug=false
 [MITM]
 hostname = %APPEND% ecapi.pchome.com.tw
